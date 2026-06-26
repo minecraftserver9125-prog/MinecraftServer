@@ -1,0 +1,30 @@
+# Backups (excluded from git)
+/backups/
+/backup_*.tar.gz
+
+# Plugin configuration with secrets
+plugins/AutoStartCodespace/src/main/resources/config.yml
+!plugins/AutoStartCodespace/src/main/resources/config.yml.example
+
+# Server logs
+/logs/
+
+# Java compiled files
+*.class
+*.jar
+!server.jar
+!server.jar.original
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~

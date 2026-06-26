@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Minecraft Server Startup Script with Optimization
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR" || exit 1
+
+LOG_DIR="$SCRIPT_DIR/logs"
+mkdir -p "$LOG_DIR"
+LOG_FILE="$LOG_DIR/server-$(date +%Y%m%d-%H%M%S).log"
+
+# Optimized Java flags for better performance
+JAVA_OPTS="-Xmx3200M -Xms3200M"
+JAVA_OPTS="$JAVA_OPTS -XX:+UseG1GC"
+JAVA_OPTS="$JAVA_OPTS -XX:G1HeapRegionSize=4M"
+JAVA_OPTS="$JAVA_OPTS -XX:InitiatingHeapOccupancyPercent=30"
+JAVA_OPTS="$JAVA_OPTS -XX:G1ReservePercent=10"
+JAVA_OPTS="$JAVA_OPTS -XX:MaxGCPauseMillis=200"
+JAVA_OPTS="$JAVA_OPTS -XX:+DisableExplicitGC"
+JAVA_OPTS="$JAVA_OPTS -XX:+AlwaysPreTouch"
+JAVA_OPTS="$JAVA_OPTS -XX:+ParallelRefProcEnabled"
+JAVA_OPTS="$JAVA_OPTS -Dcom.mojang.eula.agree=true"
+
+echo "================================"
+echo "Starting Minecraft Server..."
+echo "Java Opts: $JAVA_OPTS"
+echo "Log: $LOG_FILE"
+echo "================================"
+echo ""
+
+java $JAVA_OPTS -jar "$SCRIPT_DIR/server.jar" nogui 2>&1 | tee "$LOG_FILE"

@@ -1,0 +1,5 @@
+name: AutoStartCodespace
+version: 1.0.0
+main: com.example.AutoStartCodespace
+description: Automatically starts GitHub Codespace when players try to join
+authors: [Minecraft Admin]

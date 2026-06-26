@@ -1,0 +1,13 @@
+# AutoStartCodespace Configuration
+# Get your GitHub Personal Access Token from: https://github.com/settings/tokens/new
+# Required scopes: codespace, repo
+
+# Enable/Disable the auto-start feature
+enabled: false
+
+# Your GitHub Personal Access Token (NEVER commit this to Git!)
+github-token: "ghp_YOUR_PERSONAL_ACCESS_TOKEN_HERE"
+
+# Your Codespace name (e.g., minecraftserver9125-prog-MinecraftServer-abc123xyz)
+# Get it from: gh codespace list
+codespace-name: "your-codespace-name-here"

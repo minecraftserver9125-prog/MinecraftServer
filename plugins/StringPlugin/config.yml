@@ -1,0 +1,24 @@
+# StringPlugin Configuration File
+# Version: 1.0.0
+
+# Plugin settings
+plugin:
+  # Enable/disable plugin features
+  enabled: true
+  
+  # Debug mode - shows extra logging information
+  debug: false
+  
+  # Message settings
+  messages:
+    prefix: "&8[&aStringPlugin&8]&r "
+    welcome: "&aWelcome to StringPlugin!"
+    goodbye: "&cGoodbye from StringPlugin!"
+
+# Example configuration sections
+# Add your own configuration options here
+features:
+  example-feature:
+    enabled: true
+    setting1: "default-value"
+    setting2: 42
